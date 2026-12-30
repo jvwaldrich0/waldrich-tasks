@@ -3,7 +3,7 @@
 
 #include "todoist.h"
 
-// The tasks on the session bus: all of them for the window, today's for other programs, like Dynamic Island.
+// The tasks on the session bus: all of them for the window, today's for other programs, like Waldrich Island.
 // What it answers to a change is already on the disk.
 class Service : public QObject
 {

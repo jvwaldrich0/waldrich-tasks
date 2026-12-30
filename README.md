@@ -29,7 +29,7 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Cal
 
 ## Your data
 
-The tasks aren't kept by the window but by a small service of your user, `waldrich-tasksd`. It starts with the session, reminds you, talks to Todoist and answers to a change only after it is on the disk. The window, [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) and assistants all ask it.
+The tasks aren't kept by the window but by a small service of your user, `waldrich-tasksd`. It starts with the session, reminds you, talks to Todoist and answers to a change only after it is on the disk. The window, [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) and assistants all ask it.
 
 Everything stays in `~/.local/share/waldrich-tasks/`: `tasks.json`, and in `backups/` one copy for each of the last 14 days with tasks. If the file ever breaks, the service puts it aside and goes on from the last copy.
 
