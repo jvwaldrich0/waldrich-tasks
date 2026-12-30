@@ -432,7 +432,7 @@ private Q_SLOTS:
     {
         const auto task = [](const QJsonObject &more) { QJsonObject out{{u"text"_s, u"t"_s}}; for (auto it = more.begin(); it != more.end(); ++it) out[it.key()] = it.value(); return out; };
         Tasks store({});
-        store.import({{u"app"_s, u"vitro-tasks"_s}, {u"version"_s, 1}, {u"tasks"_s, QJsonArray{
+        store.import({{u"app"_s, u"waldrich-tasks"_s}, {u"version"_s, 1}, {u"tasks"_s, QJsonArray{
             task({{u"id"_s, u"1"_s}, {u"parent"_s, u"2"_s}}), task({{u"id"_s, u"2"_s}, {u"parent"_s, u"1"_s}}), // a circle
             task({{u"id"_s, u"3"_s}, {u"parent"_s, u"nobody"_s}, {u"project"_s, u"nowhere"_s}, {u"date"_s, u"soon"_s}, {u"time"_s, u"99:99"_s}, {u"priority"_s, 40}}),
             task({{u"id"_s, u"4"_s}, {u"text"_s, u" "_s}}), 7}}}, false);

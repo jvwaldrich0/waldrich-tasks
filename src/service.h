@@ -3,12 +3,12 @@
 
 #include "todoist.h"
 
-// The tasks on the session bus: all of them for the window, today's for other programs, like Dynamic Island.
+// The tasks on the session bus: all of them for the window, today's for other programs, like Waldrich Island.
 // What it answers to a change is already on the disk.
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroTasks")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Tasks")
 
 public:
     explicit Service(Tasks *store, Todoist *todoist, QObject *parent = nullptr);

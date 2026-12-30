@@ -14,7 +14,7 @@ constexpr auto Every = 120; // seconds between two looks
 template<typename Job>
 Job *wallet(QObject *parent)
 {
-    auto *job = new Job(u"vitro-tasks"_s, parent);
+    auto *job = new Job(u"waldrich-tasks"_s, parent);
     job->setKey(u"todoist"_s);
     job->setInsecureFallback(false); // never in a plain file
     return job;

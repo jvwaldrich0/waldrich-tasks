@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A Todoist that only lives in memory, to try the app without an account.
 usage: todoist.py PORT    GET / shows what it has; GET /down, /up and /revoke change how it answers
-Then: VITRO_TASKS_SERVER=http://127.0.0.1:PORT/ VITRO_TASKS_TOKEN=test vitro-tasks"""
+Then: WALDRICH_TASKS_SERVER=http://127.0.0.1:PORT/ WALDRICH_TASKS_TOKEN=test waldrich-tasks"""
 import datetime, http.server, json, sys, urllib.parse
 
 items, projects, done, mode = {}, {"P0": {"id": "P0", "name": "Inbox", "inbox_project": True}}, {}, {"now": "up"}

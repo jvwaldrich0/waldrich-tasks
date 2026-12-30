@@ -12,7 +12,7 @@ Sheet {
     glyph: "settings"
     light: true
     title: qsTr("Preferences")
-    subtitle: "Vitro Tasks " + Qt.application.version
+    subtitle: "Tasks " + Qt.application.version
     onOpenChanged: { person.text = app.control.person; token.text = ""; problem = ""; }
     onAccepted: if (!asks) open = false
     function connectIt() {
