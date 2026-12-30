@@ -150,7 +150,7 @@ QVariantMap Mirror::look(const QUrl &from)
     if (!file.open(QIODevice::ReadOnly))
         return {{u"problem"_s, tr("The file couldn't be read: %1").arg(file.errorString())}};
     if (file.size() > Most)
-        return {{u"problem"_s, tr("This isn't a file of Vitro Tasks.")}};
+        return {{u"problem"_s, tr("This isn't a file of Waldrich Tasks.")}};
     const QByteArray all = file.readAll();
     // tried on an empty store: what it says is what would come
     Tasks trial({});

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The service from outside, on a bus and in a folder of its own.
-usage: service.py path/to/vitro-tasksd"""
+usage: service.py path/to/waldrich-tasksd"""
 import atexit, json, os, pathlib, shutil, signal, subprocess, sys, tempfile, time
 
-daemon, app = sys.argv[1], "io.github.jvwaldrich0.VitroTasks"
-if "VITRO_TASKS_HOME" not in os.environ:
+daemon, app = sys.argv[1], "lu.waldrich.Tasks"
+if "WALDRICH_TASKS_HOME" not in os.environ:
     # nothing of the person's session goes in: its bus would start what is installed, on their own tasks
-    home = tempfile.mkdtemp(prefix="vitro-tasks-")
+    home = tempfile.mkdtemp(prefix="waldrich-tasks-")
     clean = {"PATH": os.environ["PATH"], "LANG": "C.UTF-8", "HOME": home, "XDG_DATA_HOME": home + "/data", "XDG_CONFIG_HOME": home + "/config", "XDG_DATA_DIRS": home, "XDG_RUNTIME_DIR": home,
-             "QT_FORCE_STDERR_LOGGING": "1", "VITRO_TASKS_SERVER": "http://127.0.0.1:1/", "VITRO_TASKS_HOME": home}
+             "QT_FORCE_STDERR_LOGGING": "1", "WALDRICH_TASKS_SERVER": "http://127.0.0.1:1/", "WALDRICH_TASKS_HOME": home}
     code = subprocess.run(["dbus-run-session", "--", sys.executable, *sys.argv], env=clean).returncode
     shutil.rmtree(home)
     sys.exit(code)
-home, env = pathlib.Path(os.environ["VITRO_TASKS_HOME"]), dict(os.environ)
-kept = home / "data/vitro-tasks/tasks.json"
+home, env = pathlib.Path(os.environ["WALDRICH_TASKS_HOME"]), dict(os.environ)
+kept = home / "data/waldrich-tasks/tasks.json"
 
 
 def call(method, *args):

@@ -3,7 +3,7 @@ import QtQuick
 import QtQuick.Shapes
 import QtQuick.Window
 
-// Close, minimize and maximize, the same as in the rest of Vitro.
+// Close, minimize and maximize, the same as in the rest of the Waldrich apps.
 Row {
     id: buttons
     required property Window window

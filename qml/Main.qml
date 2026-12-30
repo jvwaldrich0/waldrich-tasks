@@ -30,7 +30,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: name + " — Vitro Tasks"
+    title: name + " — Tasks"
     width: 1080
     height: 720
     minimumWidth: 380

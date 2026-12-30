@@ -48,7 +48,7 @@ Q_SIGNALS:
 class Window : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroTasks.Window")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Tasks.Window")
 
 public:
     using QObject::QObject;
@@ -63,15 +63,15 @@ Q_SIGNALS:
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-tasks"_s);
-    app.setApplicationName(u"vitro-tasks"_s);
+    app.setOrganizationName(u"waldrich-tasks"_s);
+    app.setApplicationName(u"waldrich-tasks"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Tasks"_s);
+    app.setApplicationDisplayName(u"Tasks"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator translator;
-    if (translator.load(QLocale(), u"vitro-tasks"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-tasks"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -96,7 +96,7 @@ int main(int argc, char *argv[])
     const auto open = [&](const QString &id) {
         if (engine.rootObjects().isEmpty()) {
             engine.setInitialProperties({{u"store"_s, QVariant::fromValue(&store)}, {u"todoist"_s, QVariant::fromValue(&todoist)}, {u"control"_s, QVariant::fromValue(&control)}});
-            engine.loadFromModule("VitroTasks", "Main");
+            engine.loadFromModule("WaldrichTasks", "Main");
         }
         if (!engine.rootObjects().isEmpty())
             QMetaObject::invokeMethod(engine.rootObjects().constFirst(), "come", Q_ARG(QVariant, id));

@@ -162,15 +162,15 @@ QJsonObject Tasks::exported() const
             tasks << toJson(task);
     for (const Project &project : m_projects)
         projects << toJson(project);
-    return {{u"app"_s, u"vitro-tasks"_s}, {u"version"_s, 1}, {u"exported"_s, QDateTime::currentDateTime().toString(Qt::ISODate)}, {u"account"_s, m_known}, {u"projects"_s, projects}, {u"tasks"_s, tasks}};
+    return {{u"app"_s, u"waldrich-tasks"_s}, {u"version"_s, 1}, {u"exported"_s, QDateTime::currentDateTime().toString(Qt::ISODate)}, {u"account"_s, m_known}, {u"projects"_s, projects}, {u"tasks"_s, tasks}};
 }
 
 QJsonObject Tasks::import(const QJsonObject &file, bool replace)
 {
-    if (file.value("app"_L1) != "vitro-tasks"_L1 || !file.value("tasks"_L1).isArray())
-        return {{u"problem"_s, tr("This isn't a file of Vitro Tasks.")}};
+    if (file.value("app"_L1) != "waldrich-tasks"_L1 || !file.value("tasks"_L1).isArray())
+        return {{u"problem"_s, tr("This isn't a file of Waldrich Tasks.")}};
     if (file.value("version"_L1).toInt() > 1)
-        return {{u"problem"_s, tr("This file is of a newer version of Vitro Tasks.")}};
+        return {{u"problem"_s, tr("This file is of a newer version of Waldrich Tasks.")}};
     if (replace && linked())
         return {{u"problem"_s, tr("Disconnect Todoist to replace everything.")}};
     const QString account = file.value("account"_L1).toString();

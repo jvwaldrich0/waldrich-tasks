@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Tasks
+# Waldrich Tasks
 
 **A to-do list of dark and light glass, for KDE Plasma 6. On its own, or in step with Todoist.**
 
@@ -17,7 +17,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Calculator](https://github.com/jvwaldrich0/vitro-calculator) and [Vitro Disks](https://github.com/jvwaldrich0/vitro-disks). It works with any Plasma theme, and follows your colors and accent. The layout follows the one of [Any.do](https://www.any.do).
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Calculator](https://github.com/jvwaldrich0/waldrich-calculator) and [Waldrich Disks](https://github.com/jvwaldrich0/waldrich-disks). It works with any Plasma theme, and follows your colors and accent. The layout follows the one of [Any.do](https://www.any.do).
 
 - **Type it as you say it**: `Dentist tomorrow at 2pm #home p1 @health` gets its day, hour, list, priority and label. English, Portuguese and Spanish.
 - **My day, the next 7 days, everything**: drag a task to another day, or to a list.
@@ -29,23 +29,23 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Calcul
 
 ## Your data
 
-The tasks aren't kept by the window but by a small service of your user, `vitro-tasksd`. It starts with the session, reminds you, talks to Todoist and answers to a change only after it is on the disk. The window, [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) and assistants all ask it.
+The tasks aren't kept by the window but by a small service of your user, `waldrich-tasksd`. It starts with the session, reminds you, talks to Todoist and answers to a change only after it is on the disk. The window, [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) and assistants all ask it.
 
-Everything stays in `~/.local/share/vitro-tasks/`: `tasks.json`, and in `backups/` one copy for each of the last 14 days with tasks. If the file ever breaks, the service puts it aside and goes on from the last copy.
+Everything stays in `~/.local/share/waldrich-tasks/`: `tasks.json`, and in `backups/` one copy for each of the last 14 days with tasks. If the file ever breaks, the service puts it aside and goes on from the last copy.
 
 *Preferences → Your data* exports the tasks to a file and imports them, on this computer or on another one. An import adds what is missing, or replaces everything after making a copy. The token of Todoist never goes in the file.
 
 ```sh
-systemctl --user status vitro-tasks    # is it running
-journalctl --user -u vitro-tasks       # what it said
+systemctl --user status waldrich-tasks    # is it running
+journalctl --user -u waldrich-tasks       # what it said
 ```
 
 ## Claude and other assistants
 
-`vitro-tasksd --mcp` is a local [MCP](https://modelcontextprotocol.io) server. It reads your tasks and lists, and can't change them. For Claude Code:
+`waldrich-tasksd --mcp` is a local [MCP](https://modelcontextprotocol.io) server. It reads your tasks and lists, and can't change them. For Claude Code:
 
 ```sh
-claude mcp add --scope user vitro-tasks -- ~/.local/bin/vitro-tasksd --mcp
+claude mcp add --scope user waldrich-tasks -- ~/.local/bin/waldrich-tasksd --mcp
 ```
 
 It opens no port and needs no key, but what the assistant reads goes to whoever runs it.
@@ -56,7 +56,7 @@ Optional. Choose *Connect Todoist* and paste your API token, which Todoist shows
 
 Not here: comments, attachments, filters, sections and the people of shared projects. They stay as they are in Todoist.
 
-Vitro Tasks is not made by, affiliated with or supported by Doist or Any.do.
+Waldrich Tasks is not made by, affiliated with or supported by Doist or Any.do.
 
 ## Install
 
@@ -64,8 +64,8 @@ You need Qt 6.9 or later, KWindowSystem 6, QtKeychain, CMake and a C++20 compile
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem qtkeychain-qt6
-git clone https://github.com/jvwaldrich0/vitro-tasks
-cd vitro-tasks
+git clone https://github.com/jvwaldrich0/waldrich-tasks
+cd waldrich-tasks
 ./install.sh
 ```
 

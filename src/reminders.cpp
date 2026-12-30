@@ -62,7 +62,7 @@ void Reminders::tell(const Task &task)
     if (task.project != QLatin1String(Tasks::Inbox))
         body << m_store->projectName(task.project);
     const QStringList actions{u"default"_s, tr("Open"), u"done"_s, tr("Complete"), u"later"_s, tr("In 1 hour")};
-    call << u"Vitro Tasks"_s << 0u << QStringLiteral(APP_ID) << task.text << body.join(u" · "_s).toHtmlEscaped() << actions << QVariantMap{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}} << 0;
+    call << u"Tasks"_s << 0u << QStringLiteral(APP_ID) << task.text << body.join(u" · "_s).toHtmlEscaped() << actions << QVariantMap{{u"desktop-entry"_s, QStringLiteral(APP_ID)}, {u"urgency"_s, QVariant::fromValue(uchar(1))}} << 0;
     auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
     connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch, id = task.id] {
         const QDBusPendingReply<uint> reply = *watch;

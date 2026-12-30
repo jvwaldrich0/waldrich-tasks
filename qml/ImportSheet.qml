@@ -16,7 +16,7 @@ Sheet {
     subtitle: qsTr("In the file: %1 tasks, %2 lists").arg(inside.tasks ?? 0).arg(inside.lists ?? 0)
 
     function save() {
-        out.selectedFile = documents + "/vitro-tasks-" + Say.ahead(0) + ".json";
+        out.selectedFile = documents + "/waldrich-tasks-" + Say.ahead(0) + ".json";
         out.open();
     }
     function load() { from.open(); }

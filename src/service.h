@@ -8,7 +8,7 @@
 class Service : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.github.jvwaldrich0.VitroTasks")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.Tasks")
 
 public:
     explicit Service(Tasks *store, Todoist *todoist, QObject *parent = nullptr);
