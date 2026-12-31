@@ -9,7 +9,7 @@ Rectangle {
     default property alias content: column.data
     property alias tools: row.data
     property alias spacing: column.spacing
-    readonly property int head: title ? 30 : 0
+    readonly property int head: title ? 10 + Theme.px(20) : 0
     implicitHeight: column.height + head + 2 * pad
     radius: 18
     color: Theme.row
@@ -19,13 +19,13 @@ Rectangle {
         visible: card.title !== ""
         anchors { left: parent.left; leftMargin: card.pad + 2; right: row.left; rightMargin: 8 }
         y: card.pad
-        height: 20
+        height: Theme.px(20)
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
         text: card.title
         textFormat: Text.PlainText
         color: Theme.dim
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         font.weight: Font.DemiBold
     }
     Row {

@@ -8,7 +8,7 @@ Sheet {
     property string yes
     property var done: null
     property bool asks: false // for a word instead of a yes
-    cardWidth: 400
+    cardWidth: Theme.px(400)
     light: true
     glyph: asks ? "label" : "warning"
     tint: asks ? Theme.accent : Theme.warning
@@ -38,7 +38,7 @@ Sheet {
         text: sheet.text
         textFormat: Text.PlainText
         color: Theme.text
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     buttons: [
         PillButton { text: qsTr("Cancel"); onClicked: sheet.dismiss() },

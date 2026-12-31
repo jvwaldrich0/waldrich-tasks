@@ -10,7 +10,7 @@ Rectangle {
     signal clicked
     readonly property color tint: danger ? Theme.danger : Theme.accent
     implicitWidth: row.width + 28
-    implicitHeight: 32
+    implicitHeight: Theme.px(32)
     radius: height / 2
     opacity: enabled ? 1 : 0.4
     color: primary ? (area.pressed ? Qt.darker(tint, 1.15) : area.containsMouse ? Qt.lighter(tint, 1.08) : tint) : area.pressed ? Theme.line : area.containsMouse ? Theme.hover : Theme.action
@@ -36,7 +36,7 @@ Rectangle {
             visible: button.glyph !== ""
             anchors.verticalCenter: parent.verticalCenter
             name: button.glyph
-            size: 16
+            size: Theme.px(16)
             color: label.color
         }
         Text {
@@ -44,8 +44,8 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: button.text
             textFormat: Text.PlainText
-            color: button.primary ? "#ffffff" : button.danger ? Theme.danger : Theme.text
-            font.pixelSize: 13
+            color: button.primary ? (button.danger ? "#ffffff" : Theme.accentText) : button.danger ? Theme.danger : Theme.text
+            font.pixelSize: Theme.px(13)
             font.weight: Font.Medium
         }
     }

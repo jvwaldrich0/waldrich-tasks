@@ -59,21 +59,21 @@ Rectangle {
         text: !panel.task ? "" : panel.task.parent ? (panel.store.task(panel.task.parent)?.text ?? "") : panel.app.list(panel.task.project).name
         textFormat: Text.PlainText
         color: Theme.dim
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         MouseArea { anchors.fill: parent; enabled: !!panel.task?.parent; cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor; onClicked: panel.app.open(panel.task.parent) }
     }
     Row {
         id: head
         anchors { right: parent.right; rightMargin: 10; top: parent.top; topMargin: 10 }
         spacing: 4
-        PillButton { height: 28; glyph: panel.task?.done ? "refresh" : "check"; text: panel.task?.done ? qsTr("Reopen") : qsTr("Complete"); onClicked: { panel.commit(); panel.app.toggle(panel.task); } }
+        PillButton { height: Theme.px(28); glyph: panel.task?.done ? "refresh" : "check"; text: panel.task?.done ? qsTr("Reopen") : qsTr("Complete"); onClicked: { panel.commit(); panel.app.toggle(panel.task); } }
         GlyphButton { glyph: "delete"; label: qsTr("Delete"); onClicked: panel.app.drop(panel.task) }
         GlyphButton { glyph: "close"; label: qsTr("Close"); onClicked: panel.app.open("") }
     }
     Flickable {
         id: flick
         acceptedButtons: Qt.NoButton
-        anchors { fill: parent; topMargin: 48; bottomMargin: 12; leftMargin: 10; rightMargin: 10 }
+        anchors { fill: parent; topMargin: 20 + Theme.px(28); bottomMargin: 12; leftMargin: 10; rightMargin: 10 }
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentHeight: all.height + 10
@@ -139,7 +139,7 @@ Rectangle {
                 }
                 Chip { glyph: "label"; text: qsTr("Label"); onClicked: panel.app.pickLabel(panel.task, mapToItem(null, 0, height + 4)) }
             }
-            Text { x: 10; topPadding: 6; text: qsTr("Notes"); color: Theme.dim; font.pixelSize: 11; font.weight: Font.DemiBold }
+            Text { x: 10; topPadding: 6; text: qsTr("Notes"); color: Theme.dim; font.pixelSize: Theme.px(11); font.weight: Font.DemiBold }
             TextArea {
                 id: notes
                 width: parent.width
@@ -151,7 +151,7 @@ Rectangle {
                 input.onTextChanged: if (input.activeFocus) typing.restart()
                 input.onActiveFocusChanged: if (!input.activeFocus) panel.commit()
             }
-            Text { x: 10; topPadding: 6; text: qsTr("Subtasks") + (panel.subs.length ? "  " + panel.subs.filter(s => s.done).length + "/" + panel.subs.length : ""); color: Theme.dim; font.pixelSize: 11; font.weight: Font.DemiBold }
+            Text { x: 10; topPadding: 6; text: qsTr("Subtasks") + (panel.subs.length ? "  " + panel.subs.filter(s => s.done).length + "/" + panel.subs.length : ""); color: Theme.dim; font.pixelSize: Theme.px(11); font.weight: Font.DemiBold }
             Column {
                 width: parent.width
                 spacing: 2
@@ -162,7 +162,7 @@ Rectangle {
                         required property int index
                         readonly property var it: panel.subs[index] ?? null
                         width: parent.width
-                        height: Math.max(34, words.height + 14)
+                        height: Math.max(Theme.px(34), words.height + 14)
                         radius: 11
                         color: area.containsMouse || away.visible ? Theme.hover : "transparent"
                         Behavior on color { ColorAnimation { duration: Theme.quick } }
@@ -170,27 +170,27 @@ Rectangle {
                         Check { x: 11; anchors.verticalCenter: parent.verticalCenter; done: line.it?.done ?? false; priority: line.it?.priority ?? 1; label: line.it?.text ?? ""; onToggled: panel.store.setDone(line.it.id, !line.it.done) }
                         Text {
                             id: words
-                            x: 40
-                            width: parent.width - 76
+                            x: 22 + Theme.px(18)
+                            width: parent.width - x - 12 - Theme.px(24)
                             anchors.verticalCenter: parent.verticalCenter
                             wrapMode: Text.Wrap
                             text: line.it?.text ?? ""
                             textFormat: Text.PlainText
                             color: line.it?.done ? Theme.dim : Theme.text
-                            font.pixelSize: 13
+                            font.pixelSize: Theme.px(13)
                             font.strikeout: line.it?.done ?? false
                         }
-                        GlyphButton { id: away; visible: area.containsMouse || over.hovered; HoverHandler { id: over } anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter } width: 24; height: 24; size: 14; glyph: "close"; label: qsTr("Delete"); activeFocusOnTab: false; onClicked: panel.app.drop(line.it) }
+                        GlyphButton { id: away; visible: area.containsMouse || over.hovered; HoverHandler { id: over } anchors { right: parent.right; rightMargin: 5; verticalCenter: parent.verticalCenter } width: Theme.px(24); height: width; size: Theme.px(14); glyph: "close"; label: qsTr("Delete"); activeFocusOnTab: false; onClicked: panel.app.drop(line.it) }
                     }
                 }
                 Item {
                     width: parent.width
-                    height: 36
-                    Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; name: "add"; size: 18; color: sub.activeFocus ? Theme.accent : Theme.faint }
+                    height: Theme.px(36)
+                    Glyph { x: 11; anchors.verticalCenter: parent.verticalCenter; name: "add"; size: Theme.px(18); color: sub.activeFocus ? Theme.accent : Theme.faint }
                     TextInput {
                         id: sub
-                        x: 40
-                        width: parent.width - 50
+                        x: 22 + Theme.px(18)
+                        width: parent.width - x - 10
                         height: parent.height
                         verticalAlignment: TextInput.AlignVCenter
                         clip: true
@@ -198,10 +198,10 @@ Rectangle {
                         selectByMouse: true
                         activeFocusOnTab: true
                         color: Theme.text
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.px(13)
                         Accessible.name: qsTr("Add subtask")
                         onAccepted: if (panel.store.addText(text, { parent: panel.shownId })) text = ""
-                        Text { visible: sub.text === "" && sub.preeditText === ""; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Add subtask"); color: Theme.faint; font.pixelSize: 13 }
+                        Text { visible: sub.text === "" && sub.preeditText === ""; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Add subtask"); color: Theme.faint; font.pixelSize: Theme.px(13) }
                     }
                 }
             }

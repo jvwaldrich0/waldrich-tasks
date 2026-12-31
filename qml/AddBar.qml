@@ -15,7 +15,7 @@ Rectangle {
     readonly property bool typing: input.text !== ""
     readonly property alias input: input
     signal added(string id)
-    implicitHeight: 44 + (chips.visible ? chips.height + 10 : 0)
+    implicitHeight: Theme.px(44) + (chips.visible ? chips.height + 10 : 0)
     Behavior on implicitHeight { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
     radius: slim ? 13 : 16
     color: slim ? (input.activeFocus ? Theme.field : hover.hovered ? Theme.hover : "transparent") : Theme.field
@@ -39,12 +39,12 @@ Rectangle {
     }
     HoverHandler { id: hover; cursorShape: Qt.IBeamCursor }
     MouseArea { anchors.fill: parent; onPressed: input.forceActiveFocus() }
-    Glyph { x: 14; y: 13; name: "add"; size: 18; color: input.activeFocus ? Theme.accent : Theme.dim }
+    Glyph { x: 14; y: (Theme.px(44) - height) / 2; name: "add"; size: Theme.px(18); color: input.activeFocus ? Theme.accent : Theme.dim }
     TextInput {
         id: input
-        x: 42
-        width: parent.width - x - (go.visible ? 44 : 12)
-        height: 44
+        x: 24 + Theme.px(18)
+        width: parent.width - x - (go.visible ? 16 + Theme.px(28) : 12)
+        height: Theme.px(44)
         verticalAlignment: TextInput.AlignVCenter
         clip: true
         maximumLength: 500
@@ -53,7 +53,7 @@ Rectangle {
         color: Theme.text
         selectionColor: Qt.alpha(Theme.accent, 0.5)
         selectedTextColor: Theme.text
-        font.pixelSize: 14
+        font.pixelSize: Theme.px(14)
         Accessible.role: Accessible.EditableText
         Accessible.name: bar.hint
         onAccepted: bar.send()
@@ -65,17 +65,17 @@ Rectangle {
             elide: Text.ElideRight
             text: input.activeFocus && !bar.slim ? qsTr("Dentist tomorrow at 2pm #list @label p1") : bar.hint
             color: Theme.faint
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
         }
     }
-    GlyphButton { id: go; visible: bar.typing; anchors { right: parent.right; rightMargin: 9 } y: 8; glyph: "keyboard-return"; tint: Theme.accent; label: qsTr("Add"); above: true; onClicked: bar.send() }
+    GlyphButton { id: go; visible: bar.typing; anchors { right: parent.right; rightMargin: 9 } y: (Theme.px(44) - height) / 2; glyph: "keyboard-return"; tint: Theme.accent; label: qsTr("Add"); above: true; onClicked: bar.send() }
     Flow {
         id: chips
         visible: bar.typing
         opacity: visible ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.calm } }
         x: 10
-        y: 44
+        y: Theme.px(44)
         width: parent.width - 20
         spacing: 6
         Chip {

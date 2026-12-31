@@ -10,7 +10,6 @@
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QSettings>
-#include <QStandardPaths>
 #include <QTranslator>
 #include <pwd.h>
 #include <unistd.h>
@@ -21,12 +20,10 @@ using namespace Qt::StringLiterals;
 class App : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(qreal pace READ pace CONSTANT) // of the animations, as set for the desktop: 0 is none
     Q_PROPERTY(QString person READ person WRITE setPerson NOTIFY personChanged) // the first name, for the greeting
 
 public:
     using QObject::QObject;
-    qreal pace() const { return qBound(0.0, QSettings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/kdeglobals"_s, QSettings::IniFormat).value(u"KDE/AnimationDurationFactor"_s, 1.0).toDouble(), 4.0); }
     QString person() const
     {
         if (const QVariant said = QSettings().value(u"person"_s); said.isValid())

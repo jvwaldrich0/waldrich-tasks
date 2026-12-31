@@ -9,11 +9,11 @@ Item {
     property bool spinning: false
     property bool above: false // where the label comes out
     property color tint: Theme.dim
-    property real size: 17
+    property real size: Theme.px(17)
     signal clicked
     opacity: enabled ? 1 : 0.35
-    implicitWidth: 28
-    implicitHeight: 28
+    implicitWidth: Theme.px(28)
+    implicitHeight: Theme.px(28)
     Accessible.role: Accessible.Button
     Accessible.name: label
     Accessible.onPressAction: clicked()
@@ -38,7 +38,7 @@ Item {
         Behavior on color { ColorAnimation { duration: Theme.quick } }
         color: button.active ? Theme.accent : area.containsMouse && button.tint === Theme.dim ? Theme.text : button.tint
         RotationAnimation on rotation {
-            running: button.spinning
+            running: button.spinning && Theme.pace > 0
             loops: Animation.Infinite
             from: 0
             to: 360

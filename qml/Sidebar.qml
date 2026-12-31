@@ -19,7 +19,7 @@ Item {
         signal menu(point at)
         readonly property bool on: !side.app.compact && side.app.kind === kind && side.app.key === key
         width: parent.width
-        height: 32
+        height: Theme.px(32)
         radius: 10
         color: over.containsDrag ? Qt.alpha(Theme.accent, 0.34) : on ? Qt.alpha(Theme.accent, Theme.dark ? 0.24 : 0.16) : area.containsMouse ? Theme.hover : "transparent"
         Behavior on color { ColorAnimation { duration: Theme.quick } }
@@ -31,18 +31,18 @@ Item {
         Accessible.onPressAction: side.app.go(kind, key)
         Keys.onReturnPressed: side.app.go(kind, key)
         Keys.onSpacePressed: side.app.go(kind, key)
-        Glyph { visible: entry.glyph !== ""; x: 10; anchors.verticalCenter: parent.verticalCenter; size: 17; name: entry.glyph; color: entry.on ? Theme.accent : entry.tint; Behavior on color { ColorAnimation { duration: Theme.quick } } }
-        Rectangle { visible: entry.glyph === ""; x: 14; anchors.verticalCenter: parent.verticalCenter; width: 9; height: 9; radius: 4.5; antialiasing: true; color: entry.dot }
+        Glyph { visible: entry.glyph !== ""; x: 10; anchors.verticalCenter: parent.verticalCenter; size: Theme.px(17); name: entry.glyph; color: entry.on ? Theme.accent : entry.tint; Behavior on color { ColorAnimation { duration: Theme.quick } } }
+        Rectangle { visible: entry.glyph === ""; x: 10 + (Theme.px(17) - width) / 2; anchors.verticalCenter: parent.verticalCenter; width: 9; height: 9; radius: 4.5; antialiasing: true; color: entry.dot }
         Text {
-            anchors { left: parent.left; leftMargin: 36; right: number.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; leftMargin: 19 + Theme.px(17); right: number.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
             elide: Text.ElideRight
             text: entry.name
             textFormat: Text.PlainText
             color: Theme.text
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             font.weight: entry.on ? Font.DemiBold : Font.Normal
         }
-        Text { id: number; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } text: entry.count || ""; color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+        Text { id: number; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } text: entry.count || ""; color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -56,15 +56,15 @@ Item {
         property alias text: words.text
         default property alias tool: spot.data
         width: parent.width
-        height: 40
-        Text { id: words; x: 10; anchors { bottom: parent.bottom; bottomMargin: 7 } color: Theme.dim; font.pixelSize: 11; font.weight: Font.DemiBold }
-        Item { id: spot; anchors { right: parent.right; rightMargin: 3; bottom: parent.bottom } width: 28; height: 28 }
+        height: Theme.px(40)
+        Text { id: words; x: 10; anchors { bottom: parent.bottom; bottomMargin: 7 } color: Theme.dim; font.pixelSize: Theme.px(11); font.weight: Font.DemiBold }
+        Item { id: spot; anchors { right: parent.right; rightMargin: 3; bottom: parent.bottom } width: Theme.px(28); height: width }
     }
 
     Flickable {
         id: flick
         acceptedButtons: Qt.NoButton
-        anchors { fill: parent; topMargin: 46; bottomMargin: 46; leftMargin: 8; rightMargin: 8 }
+        anchors { fill: parent; topMargin: 32 + Theme.px(14); bottomMargin: 14 + Theme.px(32); leftMargin: 8; rightMargin: 8 }
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentHeight: all.height
@@ -108,7 +108,7 @@ Item {
         readonly property var todoist: side.app.todoist
         readonly property bool wrong: todoist.linked && (todoist.state === "refused" || todoist.state === "locked")
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 8 }
-        height: 32
+        height: Theme.px(32)
         radius: 10
         color: touch.containsMouse ? Theme.hover : "transparent"
         Behavior on color { ColorAnimation { duration: Theme.quick } }
@@ -122,17 +122,17 @@ Item {
         Glyph {
             x: 10
             anchors.verticalCenter: parent.verticalCenter
-            size: 17
+            size: Theme.px(17)
             name: !cloud.todoist.linked ? "link" : cloud.wrong ? "warning" : cloud.todoist.state === "offline" ? "cloud-off" : "cloud-done"
             color: cloud.wrong ? Theme.warning : Theme.dim
         }
         Text {
             id: state
-            anchors { left: parent.left; leftMargin: 36; right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+            anchors { left: parent.left; leftMargin: 19 + Theme.px(17); right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
             elide: Text.ElideRight
             text: !cloud.todoist.linked ? qsTr("Connect Todoist") : cloud.wrong ? qsTr("Todoist needs you") : cloud.todoist.state === "offline" ? (cloud.todoist.waiting ? qsTr("Offline, %1 to send").arg(cloud.todoist.waiting) : qsTr("Offline")) : qsTr("Todoist up to date")
             color: Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         MouseArea { id: touch; anchors.fill: parent; hoverEnabled: true; onClicked: side.app.showPreferences() }
     }

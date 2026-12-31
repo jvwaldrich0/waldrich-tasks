@@ -60,10 +60,10 @@ Waldrich Tasks is not made by, affiliated with or supported by Doist or Any.do.
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, QtKeychain, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig and KWindowSystem 6, QtKeychain, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem qtkeychain-qt6
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem qtkeychain-qt6
 git clone https://github.com/jvwaldrich0/waldrich-tasks
 cd waldrich-tasks
 ./install.sh

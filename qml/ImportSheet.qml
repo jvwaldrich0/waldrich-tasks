@@ -58,7 +58,7 @@ Sheet {
         lineHeight: 1.12
         text: qsTr("Adding keeps what is here and brings only what is missing.") + (sheet.replaces ? " " + qsTr("Replacing takes everything from here out, after a copy of it.") : sheet.app.todoist.linked ? " " + qsTr("What comes goes to Todoist too.") : "")
         color: Theme.text
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     buttons: [
         PillButton { text: qsTr("Cancel"); onClicked: sheet.dismiss() },

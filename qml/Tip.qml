@@ -15,7 +15,7 @@ Rectangle {
     z: 100
     y: above ? -height - 8 : (parent?.height ?? 0) + 6
     width: name.implicitWidth + 18
-    height: 24
+    height: Theme.px(24)
     radius: 8
     color: Theme.dark ? "#0b0b0d" : "#2c2c30"
     border.color: Qt.rgba(1, 1, 1, 0.12)
@@ -44,6 +44,6 @@ Rectangle {
         text: tip.text
         textFormat: Text.PlainText
         color: "#f5f5f7"
-        font.pixelSize: 11
+        font.pixelSize: Theme.px(11)
     }
 }

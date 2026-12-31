@@ -22,7 +22,7 @@ ListView {
         id: head
         required property string section
         width: list.width
-        height: 34
+        height: Theme.px(34)
         // a task dropped on a name takes its day
         DropArea {
             anchors.fill: parent
@@ -30,11 +30,11 @@ ListView {
             onDropped: list.app.moveTo(({ today: Say.ahead(0), tomorrow: Say.ahead(1), upcoming: Say.ahead(7), someday: "" })[head.section])
             Rectangle { visible: parent.containsDrag; anchors.fill: parent; radius: 10; color: Qt.alpha(Theme.accent, 0.2); border.color: Theme.accent }
         }
-        Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: Say.group(head.section); color: head.section === "overdue" ? Theme.danger : Theme.dim; font.pixelSize: 12; font.weight: Font.DemiBold }
+        Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: Say.group(head.section); color: head.section === "overdue" ? Theme.danger : Theme.dim; font.pixelSize: Theme.px(12); font.weight: Font.DemiBold }
         PillButton {
             visible: head.section === "done"
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-            height: 24
+            height: Theme.px(24)
             text: qsTr("Clear completed")
             onClicked: list.app.store.clearDone(rows.doneIds)
         }
