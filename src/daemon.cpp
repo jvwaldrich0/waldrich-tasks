@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The service that keeps the tasks: it is there from login on, with or without the window.
+#include "finder.h"
 #include "mcp.h"
 #include "reminders.h"
 #include "service.h"
@@ -46,6 +47,8 @@ int main(int argc, char *argv[])
     Tasks store(folder + u"tasks.json"_s);
     Todoist todoist(&store, QUrl(qEnvironmentVariable("WALDRICH_TASKS_SERVER")), qEnvironmentVariable("WALDRICH_TASKS_TOKEN")); // for the tests
     Service service(&store, &todoist);
+    Finder finder(&service);
+    Answers answers(&finder, QStringLiteral(APP_ID));
     if (!service.claim()) {
         qWarning("There is no session bus, or another program has the name " APP_ID);
         return 1;

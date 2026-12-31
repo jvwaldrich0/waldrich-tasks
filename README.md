@@ -50,6 +50,10 @@ claude mcp add --scope user waldrich-tasks -- ~/.local/bin/waldrich-tasksd --mcp
 
 It opens no port and needs no key, but what the assistant reads goes to whoever runs it.
 
+## In the search of the desktop
+
+Plasma's search finds the open tasks by their text, those due first at the top, opens them here or completes them. So does what else follows the [protocol of Waldrich](https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md). The service answers, at most 5 at a time, and doesn't write down what was looked for. *System Settings → Search → Plasma Search* turns it off.
+
 ## Todoist
 
 Optional. Choose *Connect Todoist* and paste your API token, which Todoist shows in Settings → Integrations → Developer. The token is kept in the wallet of the system. Changes made without a connection are sent when it is back.

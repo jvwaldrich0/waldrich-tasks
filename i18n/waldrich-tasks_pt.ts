@@ -194,6 +194,14 @@
     </message>
 </context>
 <context>
+    <name>Finder</name>
+    <message>
+        <location filename="../src/finder.cpp" line="14"/>
+        <source>Complete</source>
+        <translation>Concluir</translation>
+    </message>
+</context>
+<context>
     <name>ImportSheet</name>
     <message>
         <location filename="../qml/ImportSheet.qml" line="13" />

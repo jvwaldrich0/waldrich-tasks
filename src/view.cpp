@@ -6,16 +6,13 @@
 
 using namespace Qt::StringLiterals;
 
-namespace
-{
-QString plain(const QString &text) // for searching
+QString plain(const QString &text)
 {
     QString out;
     for (const QChar c : text.normalized(QString::NormalizationForm_D))
         if (c.category() != QChar::Mark_NonSpacing)
             out += c.toLower();
     return out;
-}
 }
 
 View::View(QObject *parent)

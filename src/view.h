@@ -6,6 +6,8 @@
 #include <QAbstractListModel>
 #include <QPointer>
 
+QString plain(const QString &text); // for searching: without accents and capitals
+
 // The rows of one page, in order. It changes row by row, so that a list keeps its place and can animate.
 class View : public QAbstractListModel
 {

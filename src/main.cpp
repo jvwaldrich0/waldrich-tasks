@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mirror.h"
 
+#include <KWindowSystem>
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDBusConnection>
@@ -52,6 +53,7 @@ public:
 
 public Q_SLOTS:
     Q_SCRIPTABLE void Show(const QString &id) { Q_EMIT asked(id); }
+    Q_SCRIPTABLE void Token(const QString &token) { KWindowSystem::setCurrentXdgActivationToken(token); } // before Show, so that Wayland lets it come to the front
 
 Q_SIGNALS:
     void asked(const QString &id);
