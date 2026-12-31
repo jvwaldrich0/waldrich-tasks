@@ -1,0 +1,15 @@
+# The open tasks in the search of the desktop: https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md
+[Desktop Entry]
+Type=Service
+Name=Tasks
+Comment=The open tasks of Tasks
+Comment[es]=Las tareas pendientes de Tasks
+Comment[pt]=As tarefas abertas do Tasks
+Icon=@APP_ID@
+X-KDE-PluginInfo-Name=@APP_ID@
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=@APP_ID@
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=2

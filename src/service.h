@@ -13,6 +13,7 @@ class Service : public QObject
 public:
     explicit Service(Tasks *store, Todoist *todoist, QObject *parent = nullptr);
     bool claim(); // false when it is already running
+    const Tasks *store() const { return m_store; }
 
 public Q_SLOTS:
     Q_SCRIPTABLE QString Today() const; // [{id, text, done, created, date, time, overdue, place, priority (4 is the highest), repeats, noted, labels, subs, subsDone}] in JSON
