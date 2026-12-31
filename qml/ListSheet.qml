@@ -8,7 +8,7 @@ Sheet {
     property var list: null
     property string color: "blue"
     glyph: "inbox"
-    cardWidth: 380
+    cardWidth: Theme.px(380)
     title: list ? qsTr("Edit list") : qsTr("New list")
     first: name.input
     function show(list) {
@@ -35,9 +35,9 @@ Sheet {
             model: [["red", "#dc4c3e"], ["orange", "#c77100"], ["yellow", "#b29104"], ["green", "#369307"], ["mint_green", "#42a393"], ["sky_blue", "#319dc0"], ["blue", "#4180ff"], ["violet", "#ca3fee"], ["magenta", "#e05095"], ["charcoal", "#808080"]]
             Rectangle {
                 required property var modelData
-                width: 28
-                height: 28
-                radius: 14
+                width: Theme.px(28)
+                height: Theme.px(28)
+                radius: width / 2
                 antialiasing: true
                 color: "transparent"
                 border.width: sheet.color === modelData[0] ? 2 : 0
@@ -45,7 +45,7 @@ Sheet {
                 Accessible.role: Accessible.RadioButton
                 Accessible.name: modelData[0].replace("_", " ")
                 Accessible.onPressAction: sheet.color = modelData[0]
-                Rectangle { anchors { fill: parent; margins: 4 } radius: 10; antialiasing: true; color: parent.modelData[1] }
+                Rectangle { anchors { fill: parent; margins: 4 } radius: width / 2; antialiasing: true; color: parent.modelData[1] }
                 MouseArea { anchors.fill: parent; onClicked: sheet.color = parent.modelData[0] }
             }
         }

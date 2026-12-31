@@ -22,7 +22,7 @@ Rectangle {
     y: shown ? rest : parent.height + 10
     opacity: shown ? 1 : 0
     visible: opacity > 0
-    width: Math.min(parent.width - 32, words.implicitWidth + 56 + (button.visible ? button.width + 14 : 0))
+    width: Math.min(parent.width - 32, words.implicitWidth + words.x + 16 + (button.visible ? button.width + 14 : 0))
     height: words.height + 20
     radius: Math.min(19, height / 2)
     color: Theme.dark ? "#0b0b0d" : "#1d1d20"
@@ -36,21 +36,21 @@ Rectangle {
     Glyph {
         x: 14
         anchors.verticalCenter: parent.verticalCenter
-        size: 17
+        size: Theme.px(17)
         name: toast.glyph
         color: toast.glyph === "error" ? "#ff6b63" : "#f5f5f7"
     }
     Text {
         id: words
-        x: 40
+        x: 23 + Theme.px(17)
         anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(implicitWidth, toast.parent.width - 32 - 56 - (button.visible ? button.width + 14 : 0))
+        width: Math.min(implicitWidth, toast.parent.width - 32 - words.x - 16 - (button.visible ? button.width + 14 : 0))
         wrapMode: Text.Wrap
         maximumLineCount: 3
         elide: Text.ElideRight
         textFormat: Text.PlainText
         color: "#f5f5f7"
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     Text {
         id: button
@@ -58,7 +58,7 @@ Rectangle {
         anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
         text: toast.action
         color: "#5aa9ff"
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
         font.weight: Font.DemiBold
         MouseArea {
             anchors { fill: parent; margins: -10 }

@@ -66,9 +66,9 @@ Item {
     }
     Rectangle {
         id: card
-        readonly property int row: picker.menu ? 32 : 34
-        readonly property int head: (picker.searchable ? 42 : 6) + (picker.title ? 26 : 0)
-        width: picker.menu ? Math.max(200, widest.width + 90) : 320
+        readonly property int row: Theme.px(picker.menu ? 32 : 34)
+        readonly property int head: (picker.searchable ? search.height + 18 : 6) + (picker.title ? Theme.px(26) : 0)
+        width: picker.menu ? Math.max(Theme.px(200), widest.width + 58 + Theme.px(32)) : Math.min(picker.width - 16, Theme.px(320))
         height: Math.min(picker.height - 40, head + Math.max(1, picker.found.length) * row + 6)
         x: picker.menu ? Math.max(8, Math.min(picker.at.x, picker.width - width - 8)) : (picker.width - width) / 2
         y: picker.menu ? Math.max(8, Math.min(picker.at.y, picker.height - height - 8)) : (picker.height - height) / 2
@@ -82,7 +82,7 @@ Item {
 
         TextMetrics {
             id: widest
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             text: picker.items.reduce((a, b) => (b.name.length > a.length ? b.name : a), "")
         }
         Text {
@@ -92,28 +92,28 @@ Item {
             text: picker.title
             textFormat: Text.PlainText
             color: Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         Glyph {
             visible: picker.searchable
             x: 14
-            y: card.head - 29
-            size: 16
+            y: search.y + (search.height - height) / 2
+            size: Theme.px(16)
             name: "search"
             color: Theme.dim
         }
         TextInput {
             id: search
-            x: 38
-            y: card.head - 33
+            x: 22 + Theme.px(16)
+            y: card.head - height - 9
             opacity: picker.searchable ? 1 : 0
-            width: parent.width - 52
-            height: 24
+            width: parent.width - x - 14
+            height: Theme.px(24)
             verticalAlignment: TextInput.AlignVCenter
             readOnly: !picker.searchable
             color: Theme.text
             selectionColor: Qt.alpha(Theme.accent, 0.5)
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             Accessible.name: qsTr("Search")
             onTextChanged: list.currentIndex = text === "" ? picker.current : 0
             Keys.onUpPressed: picker.step(-1)
@@ -165,31 +165,31 @@ Item {
                     visible: !!item.modelData.glyph
                     x: 9
                     anchors.verticalCenter: parent.verticalCenter
-                    size: 16
+                    size: Theme.px(16)
                     name: item.modelData.glyph ?? ""
                     color: item.modelData.danger ? Theme.danger : Theme.dim
                 }
                 Text {
-                    anchors { left: parent.left; leftMargin: item.modelData.glyph || item.modelData.color ? 34 : 12; right: symbol.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                    anchors { left: parent.left; leftMargin: item.modelData.glyph || item.modelData.color ? 18 + Theme.px(16) : 12; right: symbol.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
                     elide: Text.ElideRight
                     text: item.modelData.name
                     textFormat: Text.PlainText
                     color: item.modelData.danger ? Theme.danger : item.chosen ? Theme.accent : Theme.text
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                 }
                 Text {
                     id: symbol
-                    anchors { right: parent.right; rightMargin: item.chosen ? 32 : 10; verticalCenter: parent.verticalCenter }
+                    anchors { right: parent.right; rightMargin: item.chosen ? 16 + Theme.px(16) : 10; verticalCenter: parent.verticalCenter }
                     text: item.modelData.symbol ?? ""
                     textFormat: Text.PlainText
                     color: Theme.faint
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                 }
                 Glyph {
                     visible: item.chosen
                     anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                     name: "check"
-                    size: 16
+                    size: Theme.px(16)
                     color: Theme.accent
                 }
                 MouseArea {

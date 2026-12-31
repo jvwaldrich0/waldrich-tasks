@@ -43,10 +43,10 @@ Sheet {
             text: sheet.todoist.linked && !sheet.asks ? (sheet.todoist.state === "locked" ? qsTr("The wallet of the system is closed. Open it and synchronize again.") : sheet.todoist.state === "offline" ? qsTr("Out of reach for now. What you change here goes there as soon as it answers.") : qsTr("Your tasks are the same here and in Todoist. Last look: %1.").arg(isNaN(sheet.todoist.last) ? "—" : sheet.todoist.last.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)))
                 : sheet.todoist.linked ? qsTr("Todoist no longer accepts the token. Paste a new one.") : qsTr("Optional. Your tasks from here go to Todoist and the ones from there come here. Without it, everything stays on this computer.")
             color: Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         TextBox { id: token; visible: sheet.asks; width: parent.width; label: qsTr("API token"); secret: true; onAccepted: sheet.connectIt() }
-        Text { visible: sheet.problem !== ""; width: parent.width; wrapMode: Text.Wrap; text: sheet.problem; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: 12 }
+        Text { visible: sheet.problem !== ""; width: parent.width; wrapMode: Text.Wrap; text: sheet.problem; textFormat: Text.PlainText; color: Theme.danger; font.pixelSize: Theme.px(12) }
         Flow {
             width: parent.width
             spacing: 8
@@ -66,7 +66,7 @@ Sheet {
             lineHeight: 1.12
             text: qsTr("A service of the system keeps your tasks on this computer, with or without this window, and makes a copy each day.")
             color: Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         Flow {
             width: parent.width

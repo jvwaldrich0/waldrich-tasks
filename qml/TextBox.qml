@@ -13,8 +13,8 @@ Rectangle {
     property bool atRight: numeric || label !== "" // beside its name
     signal accepted
     signal edited
-    implicitWidth: 200
-    implicitHeight: 40
+    implicitWidth: Theme.px(200)
+    implicitHeight: Theme.px(40)
     radius: 12
     opacity: enabled ? 1 : 0.45
     color: Theme.field
@@ -27,7 +27,7 @@ Rectangle {
         text: box.label
         textFormat: Text.PlainText
         color: Theme.dim
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
     }
     TextInput {
         id: input
@@ -39,7 +39,7 @@ Rectangle {
         color: Theme.text
         selectionColor: Qt.alpha(Theme.accent, 0.5)
         selectedTextColor: Theme.text
-        font.pixelSize: 14
+        font.pixelSize: Theme.px(14)
         font.features: ({ "tnum": 1 })
         echoMode: box.secret ? TextInput.Password : TextInput.Normal
         validator: box.numeric ? digits : null
@@ -56,7 +56,7 @@ Rectangle {
         anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
         text: box.unit
         color: Theme.dim
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
     }
     MouseArea {
         anchors.fill: parent

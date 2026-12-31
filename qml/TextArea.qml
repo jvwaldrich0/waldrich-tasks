@@ -13,8 +13,8 @@ Rectangle {
     property bool bare: false // without a box until it is edited
     property bool big: false
     signal accepted
-    implicitWidth: 200
-    implicitHeight: Math.max(least, Math.min(most, edit.implicitHeight + 18))
+    implicitWidth: Theme.px(200)
+    implicitHeight: Math.max(Theme.px(least), Math.min(Theme.px(most), edit.implicitHeight + 18))
     radius: 19
     color: bare && !edit.activeFocus ? "transparent" : Theme.field
     border.width: edit.activeFocus ? 1.5 : bare ? 0 : 1
@@ -38,7 +38,7 @@ Rectangle {
             color: Theme.text
             selectionColor: Qt.alpha(Theme.accent, 0.5)
             selectedTextColor: Theme.text
-            font.pixelSize: box.big ? 19 : 13
+            font.pixelSize: Theme.px(box.big ? 19 : 13)
             font.weight: box.big ? Font.DemiBold : Font.Normal
             Accessible.role: Accessible.EditableText
             Accessible.name: box.hint
@@ -69,7 +69,7 @@ Rectangle {
             text: box.hint
             textFormat: Text.PlainText
             color: Theme.faint
-            font.pixelSize: box.big ? 19 : 13
+            font.pixelSize: Theme.px(box.big ? 19 : 13)
         }
     }
     HoverHandler { cursorShape: Qt.IBeamCursor }

@@ -8,8 +8,8 @@ Item {
     property int priority: 1
     property string label
     signal toggled
-    implicitWidth: 18
-    implicitHeight: 18
+    implicitWidth: Theme.px(18)
+    implicitHeight: Theme.px(18)
     activeFocusOnTab: true
     Accessible.role: Accessible.CheckBox
     Accessible.name: label
@@ -42,7 +42,7 @@ Item {
         visible: check.done || area.containsMouse
         name: "check"
         size: parent.width - 4
-        color: check.done ? "#ffffff" : Theme.dim
+        color: check.done ? Theme.accentText : Theme.dim
         scale: check.done ? 1 : 0.8
         Behavior on scale { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutBack; easing.overshoot: 3 } }
     }

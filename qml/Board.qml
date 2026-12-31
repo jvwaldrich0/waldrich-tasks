@@ -23,10 +23,10 @@ Item {
                     id: column
                     required property int index
                     readonly property string date: { board.first; return Say.ahead(index); }
-                    width: Math.max(232, (flick.width - 60) / 7)
+                    width: Math.max(Theme.px(232), (flick.width - 60) / 7)
                     property real grown: Math.max(0, list.contentHeight)
                     Behavior on grown { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
-                    height: Math.min(row.height, 40 + grown + add.implicitHeight + 14)
+                    height: Math.min(row.height, Theme.px(40) + grown + add.implicitHeight + 14)
                     Behavior on color { ColorAnimation { duration: Theme.quick } }
                     Behavior on border.color { ColorAnimation { duration: Theme.quick } }
                     radius: 18
@@ -34,15 +34,15 @@ Item {
                     border.color: over.containsDrag ? Theme.accent : Theme.dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.06)
                     Row {
                         x: 14
-                        height: 40
+                        height: Theme.px(40)
                         spacing: 6
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: column.index < 2 ? Say.day(column.date) : Say.weekday(column.date); color: Theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: column.index < 2 ? Say.weekday(column.date) : Say.date(column.date).getDate(); color: Theme.dim; font.pixelSize: 13 }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: column.index < 2 ? Say.day(column.date) : Say.weekday(column.date); color: Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: column.index < 2 ? Say.weekday(column.date) : Say.date(column.date).getDate(); color: Theme.dim; font.pixelSize: Theme.px(13) }
                     }
                     TaskList {
                         id: list
                         x: 6
-                        y: 40
+                        y: Theme.px(40)
                         width: parent.width - 12
                         height: parent.height - y - add.height - 10
                         app: board.app

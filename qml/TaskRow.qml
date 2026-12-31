@@ -63,7 +63,7 @@ Item {
     Check {
         id: check
         x: 13
-        y: row.card ? 12 + (above.visible ? 17 : 0) : 10
+        y: row.card ? 12 + (above.visible ? 3 + Theme.px(14) : 0) : 10
         done: row.done
         priority: row.task.priority
         label: qsTr("Complete %1").arg(row.task.text)
@@ -71,7 +71,7 @@ Item {
     }
     Column {
         id: body
-        x: 42
+        x: 24 + Theme.px(18)
         y: row.card ? 12 : 10
         width: parent.width - x - (tools.visible ? tools.width + 8 : 12)
         spacing: 3
@@ -83,7 +83,7 @@ Item {
             text: row.place
             textFormat: Text.PlainText
             color: Theme.dim
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
         }
         Text {
             width: parent.width
@@ -94,7 +94,7 @@ Item {
             textFormat: Text.PlainText
             color: row.done ? Theme.dim : Theme.text
             Behavior on color { ColorAnimation { duration: Theme.quick } }
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             font.strikeout: row.done
         }
         Flow {
@@ -105,19 +105,19 @@ Item {
                 visible: row.when !== "" || row.task.repeat !== ""
                 spacing: 4
                 readonly property color tint: Say.late(row.task) ? Theme.danger : Theme.dim
-                Glyph { visible: row.task.repeat !== ""; anchors.verticalCenter: parent.verticalCenter; name: "repeat"; size: 13; color: parent.tint }
-                Text { visible: text !== ""; text: row.when; color: parent.tint; font.pixelSize: 11 }
+                Glyph { visible: row.task.repeat !== ""; anchors.verticalCenter: parent.verticalCenter; name: "repeat"; size: Theme.px(13); color: parent.tint }
+                Text { visible: text !== ""; text: row.when; color: parent.tint; font.pixelSize: Theme.px(11) }
             }
             Row {
                 visible: row.subs > 0
                 spacing: 4
-                Glyph { anchors.verticalCenter: parent.verticalCenter; name: "checklist"; size: 13; color: Theme.dim }
-                Text { text: row.subsDone + "/" + row.subs; color: Theme.dim; font.pixelSize: 11; font.features: ({ "tnum": 1 }) }
+                Glyph { anchors.verticalCenter: parent.verticalCenter; name: "checklist"; size: Theme.px(13); color: Theme.dim }
+                Text { text: row.subsDone + "/" + row.subs; color: Theme.dim; font.pixelSize: Theme.px(11); font.features: ({ "tnum": 1 }) }
             }
-            Glyph { visible: row.task.notes !== ""; name: "subject"; size: 13; color: Theme.dim }
+            Glyph { visible: row.task.notes !== ""; name: "subject"; size: Theme.px(13); color: Theme.dim }
             Repeater {
                 model: row.task.labels
-                Text { required property string modelData; text: "@" + modelData; textFormat: Text.PlainText; color: Theme.accent; font.pixelSize: 11 }
+                Text { required property string modelData; text: "@" + modelData; textFormat: Text.PlainText; color: Theme.accent; font.pixelSize: Theme.px(11) }
             }
         }
     }
@@ -131,9 +131,9 @@ Item {
         HoverHandler { id: hover }
         GlyphButton {
             activeFocusOnTab: false
-            width: 26
-            height: 26
-            size: 16
+            width: Theme.px(26)
+            height: Theme.px(26)
+            size: Theme.px(16)
             glyph: row.task.done ? "close" : "more-horiz"
             label: row.task.done ? qsTr("Clear") : qsTr("More")
             onClicked: row.task.done ? row.app.store.clearDone([row.task.id]) : row.app.menu(row.task, mapToItem(null, 0, height + 2))

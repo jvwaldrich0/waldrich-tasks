@@ -8,8 +8,8 @@ Window {
     required property var todoist
     required property var control
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
-    readonly property bool compact: width < 700 // the lists and the open one take turns
-    readonly property int sideWidth: compact ? 0 : 226
+    readonly property bool compact: width < Theme.px(700) // the lists and the open one take turns
+    readonly property int sideWidth: compact ? 0 : Theme.px(226)
     readonly property bool sheetOpen: [ask, dates, listSheet, preferences, files, picker].some(s => s.open)
 
     property string kind: "today" // today, week, all, list, label or search
@@ -33,8 +33,8 @@ Window {
     title: name + " — Tasks"
     width: 1080
     height: 720
-    minimumWidth: 380
-    minimumHeight: 480
+    minimumWidth: Math.max(380, Theme.px(380))
+    minimumHeight: Math.max(480, Math.min(Theme.px(480), Screen.desktopAvailableHeight * 0.9))
 
     function come(id) {
         show();
@@ -158,7 +158,6 @@ Window {
         ask.show(qsTr("Disconnect Todoist?"), (left ? qsTr("%1 changes weren't sent yet and will be lost.").arg(left) + " " : "") + qsTr("Your tasks stay in Todoist and leave this computer. The copies of the last days stay."), qsTr("Disconnect"), () => { go("today"); todoist.unlink(); });
     }
 
-    Component.onCompleted: Theme.pace = control.pace
     onClosing: settle()
     Timer { id: settled; interval: Theme.slow; onTriggered: window.settle() }
     Connections { target: window.store; function onFailed(text) { window.toast(text, "error"); } function onChanged() { window.today = Say.ahead(0); } }
@@ -224,13 +223,13 @@ Window {
         opacity: window.compact ? window.turned : 1
         transform: Translate { x: window.compact ? 30 * (1 - window.turned) : 0 }
         anchors { fill: parent; leftMargin: window.sideWidth + (window.compact ? 12 : 18); rightMargin: window.compact ? 12 : 18; topMargin: 14; bottomMargin: 16 }
-        readonly property bool split: width >= 720 // room for the task beside the page
+        readonly property bool split: width >= Theme.px(720) // room for the task beside the page
         property real reveal: window.opened === "" ? 0 : 1 // of the open task
         Behavior on reveal { NumberAnimation { duration: Theme.calm; easing.type: Easing.OutCubic } }
-        readonly property int whole: split ? Math.min(400, width * 0.46) : width
+        readonly property int whole: split ? Math.min(Theme.px(400), width * 0.46) : width
         readonly property int panel: whole * reveal
 
-        GlyphButton { visible: window.compact; x: 66; y: -6; width: 32; height: 32; size: 20; glyph: "arrow-back"; label: qsTr("Lists"); onClicked: window.opened ? window.open("") : window.inside = false }
+        GlyphButton { visible: window.compact; x: 66; y: corner.y + (corner.height - height) / 2; width: Theme.px(32); height: width; size: Theme.px(20); glyph: "arrow-back"; label: qsTr("Lists"); onClicked: window.opened ? window.open("") : window.inside = false }
         Row {
             id: corner
             anchors.right: parent.right
@@ -253,14 +252,14 @@ Window {
                 NumberAnimation { target: page; property: "fresh"; from: 0.25; to: 1; duration: Theme.calm; easing.type: Easing.OutCubic }
                 NumberAnimation { target: slide; property: "y"; from: 10; to: 0; duration: Theme.calm; easing.type: Easing.OutCubic }
             }
-            anchors { fill: parent; rightMargin: main.panel && main.split ? main.panel + 14 : 0; topMargin: window.compact ? 34 : 0 }
+            anchors { fill: parent; rightMargin: main.panel && main.split ? main.panel + 14 : 0; topMargin: window.compact ? 6 + corner.height : 0 }
             readonly property bool day: window.kind === "today"
 
             Column { // the greeting of My day
                 id: hello
                 visible: page.day
                 y: 4
-                width: parent.width - (window.compact ? 0 : 110)
+                width: parent.width - (window.compact ? 0 : Theme.px(110))
                 spacing: 3
                 Text {
                     width: parent.width
@@ -270,7 +269,7 @@ Window {
                     text: greeting + (window.control.person ? ", " + window.control.person : "")
                     textFormat: Text.PlainText
                     color: Theme.text
-                    font.pixelSize: window.compact ? 22 : 26
+                    font.pixelSize: Theme.px(window.compact ? 22 : 26)
                     font.weight: Font.Bold
                 }
                 Text {
@@ -280,23 +279,23 @@ Window {
                     elide: Text.ElideRight
                     text: due + late === 0 ? qsTr("Nothing left for today") : [due ? qsTr("%1 for today").arg(due) : "", late ? qsTr("%1 overdue").arg(late) : ""].filter(t => t).join(", ")
                     color: Theme.faint
-                    font.pixelSize: window.compact ? 15 : 18
+                    font.pixelSize: Theme.px(window.compact ? 15 : 18)
                     font.weight: Font.DemiBold
                 }
             }
             Row { // the name of any other page
                 visible: !page.day && window.kind !== "search"
-                height: 30
+                height: Theme.px(30)
                 spacing: 9
                 Rectangle { visible: window.kind === "list" && window.key !== "inbox"; anchors.verticalCenter: parent.verticalCenter; width: 11; height: 11; radius: 5.5; antialiasing: true; color: window.list(window.key).tint }
-                Text { anchors.verticalCenter: parent.verticalCenter; width: Math.min(implicitWidth, page.width - (main.panel && main.split ? 50 : 160)); elide: Text.ElideRight; text: window.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 19; font.weight: Font.DemiBold }
+                Text { anchors.verticalCenter: parent.verticalCenter; width: Math.min(implicitWidth, page.width - (main.panel && main.split ? Theme.px(50) : Theme.px(160))); elide: Text.ElideRight; text: window.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(19); font.weight: Font.DemiBold }
                 GlyphButton { visible: window.kind === "list" && window.key !== "inbox"; anchors.verticalCenter: parent.verticalCenter; glyph: "more-horiz"; label: qsTr("More"); onClicked: window.listMenu(window.list(window.key), mapToItem(null, 0, height + 2)) }
             }
             TextBox {
                 id: finder
                 visible: window.kind === "search"
                 y: -4
-                width: Math.min(420, parent.width - (main.panel && main.split || window.compact ? 0 : 120))
+                width: Math.min(Theme.px(420), parent.width - (main.panel && main.split || window.compact ? 0 : Theme.px(120)))
                 atRight: false
                 label: qsTr("Search")
                 onEdited: window.key = text
@@ -307,23 +306,23 @@ Window {
                 id: leaf
                 visible: page.day
                 y: hello.y + hello.height + 16
-                width: Math.min(640, parent.width)
-                height: 70
+                width: Math.min(Theme.px(640), parent.width)
+                height: Theme.px(70)
                 radius: 16
                 color: Theme.row
                 border.color: Theme.dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.06)
                 Column {
                     x: 16
-                    width: 46
+                    width: Theme.px(46)
                     anchors.verticalCenter: parent.verticalCenter
-                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Say.date(window.today).toLocaleDateString(Qt.locale(), "ddd").replace(".", "").toUpperCase(); color: Theme.accent; font.pixelSize: 10; font.weight: Font.Bold }
-                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Say.date(window.today).getDate(); color: Theme.text; font.pixelSize: 24; font.weight: Font.Bold }
+                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Say.date(window.today).toLocaleDateString(Qt.locale(), "ddd").replace(".", "").toUpperCase(); color: Theme.accent; font.pixelSize: Theme.px(10); font.weight: Font.Bold }
+                    Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: Say.date(window.today).getDate(); color: Theme.text; font.pixelSize: Theme.px(24); font.weight: Font.Bold }
                 }
-                Rectangle { x: 74; anchors.verticalCenter: parent.verticalCenter; width: 1; height: 38; color: Theme.line }
+                Rectangle { x: 28 + Theme.px(46); anchors.verticalCenter: parent.verticalCenter; width: 1; height: Theme.px(38); color: Theme.line }
                 Text {
                     id: next
-                    x: 90
-                    width: parent.width - 106
+                    x: 44 + Theme.px(46)
+                    width: parent.width - x - 16
                     anchors.verticalCenter: parent.verticalCenter
                     wrapMode: Text.Wrap
                     maximumLineCount: 2
@@ -345,7 +344,7 @@ Window {
                     text: coming ? qsTr("Next, at %1: %2").arg(Say.hour(coming.time)).arg(coming.text) : qsTr("Nothing with an hour from here on")
                     textFormat: Text.PlainText
                     color: coming ? Theme.text : Theme.dim
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                 }
             }
             TaskList {
@@ -363,7 +362,7 @@ Window {
             TaskList {
                 id: tasks
                 visible: ["all", "list", "label", "search"].includes(window.kind)
-                anchors { top: parent.top; topMargin: 44; bottom: add.visible ? add.top : parent.bottom; bottomMargin: add.visible ? 10 : 0 }
+                anchors { top: parent.top; topMargin: 4 + finder.height; bottom: add.visible ? add.top : parent.bottom; bottomMargin: add.visible ? 10 : 0 }
                 width: parent.width
                 app: window
                 kind: visible ? window.kind : ""
@@ -371,7 +370,7 @@ Window {
                 groups: window.kind === "all" || rows.doneIds.length > 0
                 places: window.kind !== "list"
             }
-            Board { visible: window.kind === "week"; anchors { fill: parent; topMargin: 44 } app: window }
+            Board { visible: window.kind === "week"; anchors { fill: parent; topMargin: 4 + finder.height } app: window }
             AddBar {
                 id: add
                 visible: window.kind !== "week" && window.kind !== "search"
@@ -386,24 +385,24 @@ Window {
                 opacity: window.kind !== "week" && shown.count === 0 ? 1 : 0
                 Behavior on opacity { enabled: !window.turning; NumberAnimation { duration: Theme.slow } }
                 x: ((page.day ? leaf.width : parent.width) - width) / 2
-                y: Math.max(150, parent.height * 0.42)
-                width: Math.min(300, parent.width - 30)
+                y: Math.max(Theme.px(150), parent.height * 0.42)
+                width: Math.min(Theme.px(300), parent.width - 30)
                 spacing: 10
-                Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: 40; name: window.kind === "search" ? "search" : page.day ? "light-mode" : "task-alt"; color: Theme.faint }
-                Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; color: Theme.dim; font.pixelSize: 13; text: window.kind === "search" ? (window.key ? qsTr("Nothing found") : qsTr("In the text, the notes and the labels")) : page.day ? qsTr("Your day is free. What is due today shows up here.") : qsTr("No tasks here yet") }
+                Glyph { anchors.horizontalCenter: parent.horizontalCenter; size: Theme.px(40); name: window.kind === "search" ? "search" : page.day ? "light-mode" : "task-alt"; color: Theme.faint }
+                Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; color: Theme.dim; font.pixelSize: Theme.px(13); text: window.kind === "search" ? (window.key ? qsTr("Nothing found") : qsTr("In the text, the notes and the labels")) : page.day ? qsTr("Your day is free. What is due today shows up here.") : qsTr("No tasks here yet") }
             }
         }
         Details {
             visible: main.reveal > 0
             enabled: window.opened !== ""
             opacity: main.reveal
-            anchors { top: parent.top; bottom: parent.bottom; topMargin: 38 }
+            anchors { top: parent.top; bottom: parent.bottom; topMargin: 10 + corner.height }
             x: main.width - width + 40 * (1 - main.reveal)
             width: main.whole
             app: window
         }
     }
-    WindowButtons { x: 18; y: 17.5; window: window }
+    WindowButtons { x: 18; y: 3.5 + corner.height / 2; window: window }
 
     Rectangle { // the task that follows the mouse
         id: ghost
@@ -413,17 +412,17 @@ Window {
         x: window.dragPoint.x - 24
         y: window.dragPoint.y - 18
         z: 40
-        width: Math.min(260, carried.implicitWidth + 28)
-        height: 36
+        width: Math.min(Theme.px(260), carried.implicitWidth + 28)
+        height: Theme.px(36)
         radius: 12
         color: Theme.popup
         border.color: Theme.accent
         Drag.active: visible
         Drag.hotSpot: Qt.point(24, 18)
-        Text { id: carried; x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: window.dragged?.text ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
+        Text { id: carried; x: 14; width: parent.width - 28; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: window.dragged?.text ?? ""; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: Theme.px(13) }
     }
 
-    Toast { id: note; z: 30; lift: 56 }
+    Toast { id: note; z: 30; lift: 12 + Theme.px(44) }
     AskSheet { id: ask }
     DateSheet { id: dates; store: window.store }
     ListSheet { id: listSheet; app: window }

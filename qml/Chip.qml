@@ -11,9 +11,9 @@ Rectangle {
     property bool removable: false
     signal clicked
     signal removed
-    implicitWidth: row.width + (removable ? 38 : 22)
-    implicitHeight: 28
-    radius: 14
+    implicitWidth: row.width + (removable ? 18 + Theme.px(20) : 22)
+    implicitHeight: Theme.px(28)
+    radius: height / 2
     color: area.containsMouse ? Theme.hover : set ? Qt.alpha(tint, 0.14) : Theme.action
     Behavior on color { ColorAnimation { duration: Theme.quick } }
     scale: area.pressed ? 0.96 : 1
@@ -31,24 +31,24 @@ Rectangle {
         x: 11
         anchors.verticalCenter: parent.verticalCenter
         spacing: 6
-        Glyph { visible: chip.glyph !== ""; anchors.verticalCenter: parent.verticalCenter; name: chip.glyph; size: 15; color: chip.set ? chip.tint : Theme.dim }
+        Glyph { visible: chip.glyph !== ""; anchors.verticalCenter: parent.verticalCenter; name: chip.glyph; size: Theme.px(15); color: chip.set ? chip.tint : Theme.dim }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, 200)
+            width: Math.min(implicitWidth, Theme.px(200))
             elide: Text.ElideRight
             text: chip.text
             textFormat: Text.PlainText
             color: chip.set ? Theme.text : Theme.dim
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
     }
     MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: chip.clicked() }
     GlyphButton {
         visible: chip.removable
         anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-        width: 20
-        height: 20
-        size: 13
+        width: Theme.px(20)
+        height: Theme.px(20)
+        size: Theme.px(13)
         glyph: "close"
         label: qsTr("Remove")
         activeFocusOnTab: false

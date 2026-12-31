@@ -11,7 +11,7 @@ Sheet {
     property date month: new Date()
     property var done: null
     readonly property var rule: store.rule(repeat)
-    cardWidth: 348
+    cardWidth: Theme.px(348)
     light: true
     title: date ? Say.when(sheet) : qsTr("No date")
     subtitle: date ? Say.date(date).toLocaleDateString(Qt.locale(), Locale.LongFormat) : ""
@@ -48,9 +48,9 @@ Sheet {
     }
     Item {
         width: parent.width
-        height: 28
+        height: Theme.px(28)
         GlyphButton { glyph: "chevron-left"; label: qsTr("Previous month"); onClicked: sheet.month = new Date(sheet.month.getFullYear(), sheet.month.getMonth() - 1, 1) }
-        Text { anchors.centerIn: parent; text: Say.capital(sheet.month.toLocaleDateString(Qt.locale(), "MMMM yyyy")); color: Theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
+        Text { anchors.centerIn: parent; text: Say.capital(sheet.month.toLocaleDateString(Qt.locale(), "MMMM yyyy")); color: Theme.text; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold }
         GlyphButton { anchors.right: parent.right; glyph: "chevron-right"; label: qsTr("Next month"); onClicked: sheet.month = new Date(sheet.month.getFullYear(), sheet.month.getMonth() + 1, 1) }
     }
     Grid {
@@ -62,7 +62,7 @@ Sheet {
         columns: 7
         Repeater {
             model: 7
-            Text { required property int index; width: grid.cell; height: 22; horizontalAlignment: Text.AlignHCenter; text: Qt.locale().dayName((grid.start + index) % 7, Locale.NarrowFormat).toUpperCase(); color: Theme.faint; font.pixelSize: 11 }
+            Text { required property int index; width: grid.cell; height: Theme.px(22); horizontalAlignment: Text.AlignHCenter; text: Qt.locale().dayName((grid.start + index) % 7, Locale.NarrowFormat).toUpperCase(); color: Theme.faint; font.pixelSize: Theme.px(11) }
         }
         Repeater {
             model: 42
@@ -73,12 +73,12 @@ Sheet {
                 readonly property string iso: Say.iso(when)
                 readonly property bool on: iso === sheet.date
                 width: grid.cell
-                height: 32
+                height: Theme.px(32)
                 Accessible.role: Accessible.Button
                 Accessible.name: when.toLocaleDateString(Qt.locale(), Locale.LongFormat)
                 Accessible.onPressAction: sheet.choose(iso)
-                Rectangle { anchors.centerIn: parent; width: 30; height: 30; radius: 15; antialiasing: true; color: day.on ? Theme.accent : area.containsMouse ? Theme.hover : "transparent"; border.width: day.iso === Say.ahead(0) && !day.on ? 1.5 : 0; border.color: Theme.accent }
-                Text { anchors.centerIn: parent; text: day.when.getDate(); color: day.on ? "#ffffff" : day.when.getMonth() !== sheet.month.getMonth() ? Theme.faint : Theme.text; font.pixelSize: 13; font.features: ({ "tnum": 1 }) }
+                Rectangle { anchors.centerIn: parent; width: Theme.px(30); height: width; radius: width / 2; antialiasing: true; color: day.on ? Theme.accent : area.containsMouse ? Theme.hover : "transparent"; border.width: day.iso === Say.ahead(0) && !day.on ? 1.5 : 0; border.color: Theme.accent }
+                Text { anchors.centerIn: parent; text: day.when.getDate(); color: day.on ? Theme.accentText : day.when.getMonth() !== sheet.month.getMonth() ? Theme.faint : Theme.text; font.pixelSize: Theme.px(13); font.features: ({ "tnum": 1 }) }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: sheet.choose(day.iso); onDoubleClicked: { sheet.choose(day.iso); sheet.save(); } }
             }
         }

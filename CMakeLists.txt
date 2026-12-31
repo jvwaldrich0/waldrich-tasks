@@ -9,6 +9,7 @@ set(APP_ID lu.waldrich.Tasks)
 find_package(Qt6 6.9 REQUIRED COMPONENTS DBus Network Quick Svg Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
 find_package(Qt6Keychain REQUIRED)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 include(GNUInstallDirs)
 qt_standard_project_setup(REQUIRES 6.9 I18N_TRANSLATED_LANGUAGES pt es)
@@ -18,12 +19,12 @@ set_source_files_properties(qml/Theme.qml qml/Say.qml PROPERTIES QT_QML_SINGLETO
 set(CORE src/when.h src/when.cpp src/tasks.h src/tasks.cpp src/view.h src/view.cpp src/mirror.h src/mirror.cpp)
 qt_add_executable(waldrich-tasks src/main.cpp)
 qt_add_qml_module(waldrich-tasks URI WaldrichTasks
-    SOURCES ${CORE} src/frame.h src/frame.cpp src/mark.h src/mark.cpp
+    SOURCES ${CORE} src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-tasks PRIVATE src)
 target_compile_definitions(waldrich-tasks PRIVATE QT_NO_CAST_FROM_ASCII QT_NO_KEYWORDS APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
 target_compile_options(waldrich-tasks PRIVATE -Wall -Wextra)
-target_link_libraries(waldrich-tasks PRIVATE Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem)
+target_link_libraries(waldrich-tasks PRIVATE Qt6::DBus Qt6::Quick Qt6::Svg Qt6::Widgets KF6::ConfigCore KF6::WindowSystem)
 qt_add_resources(waldrich-tasks "icon" PREFIX "/" BASE data FILES data/icon.svg)
 
 # the service, without anything of the screen
@@ -45,6 +46,11 @@ if(TARGET Qt6::Test)
     add_test(NAME core COMMAND tst_core)
     add_test(NAME service COMMAND python3 ${CMAKE_SOURCE_DIR}/tests/service.py $<TARGET_FILE:waldrich-tasksd>)
     set_tests_properties(core service PROPERTIES TIMEOUT 60)
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    target_include_directories(tst_look PRIVATE src)
+    target_compile_options(tst_look PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 
 configure_file(data/waldrich-tasks.desktop.in ${APP_ID}.desktop @ONLY)
